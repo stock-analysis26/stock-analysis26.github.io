@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETEL vs ORWE Analysis</title>
+<meta name="claude:search" content="An interactive equity research page comparing Telecom Egypt (ETEL) and Oriental Weavers (ORWE) on the Egyptian Exchange. Readers switch between companies to see 2020–2026 financials, the latest results and news, market value and liquidity, fair value models with adjustable inputs, and technical levels. Styled as a chaptered academic DBA report with a sidebar rail, a Formula Lab of flip cards explaining each equation, a cover with the academy seal, a market ticker, fair-value gauge with bear/base/bull scenarios, a scorecard radar, charts and calculators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Outfit:wght@500;700;800&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an academic DBA research report with a trading-floor pulse.
+   IDEA: the Academy seal: navy field, gold rings, crimson mark; the two stocks orbit inside it.
+   PICTURE: a cover with the seal and orbiting rings, a live ticker, a fair-value gauge, a scorecard radar.
+   COLOUR/TYPE: Academy navy #0b1f44, gold #c4901a, crimson #b5112f; ETEL blue, ORWE orange. Sora titles, Schibsted body.
+   LAYOUT: cover band, sticky section links + ticker, alternating ivory and white bands, calculators beside results. */
+:root{color-scheme:light dark;--navy:#0b1f44;--gold:#c4901a;--crim:#b5112f;--bg:light-dark(#f6f2e8,#07142b);--panel:light-dark(#ffffff,#0f2245);--ink:light-dark(#0b1f44,#f2ecdd);--mute:light-dark(#56607a,#a9b1c6);--rule:light-dark(#d9d2c2,#24365c);--acc:light-dark(#b5112f,#ff5a74);--e:light-dark(#257de0,#338ced);--o:light-dark(#f47230,#e76624);--good:light-dark(#0a7d1e,#0aac23);--bad:light-dark(#c8371e,#ff6a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,'Schibsted Grotesk',sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}h2::after{content:'';display:block;width:56px;height:4px;margin-top:10px;background:linear-gradient(90deg,var(--gold),var(--crim));border-radius:2px}h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px;box-shadow:0 1px 0 var(--rule),0 10px 30px -18px rgba(11,31,68,.35)}.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.mute{color:var(--mute)}.sm{font-size:13.5px}.e{color:var(--e)}.o{color:var(--o)}.up{color:var(--good)}.dn{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}thead th{font-weight:500;color:var(--mute);border-bottom:2px solid var(--gold)}tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}code,.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.eq{display:block;background:light-dark(#f3f1ec,#1a1815);border-left:3px solid var(--acc);padding:8px 12px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:8px 10px;min-height:44px}
+button{cursor:pointer}button{border-radius:999px;padding:8px 16px;transition:background .2s,color .2s}button:hover{border-color:var(--gold)}button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13.5px;padding:6px 9px;border-radius:4px;opacity:0;z-index:9;max-width:260px}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<style>
+/* ===== Theme 3: "Night Observatory": chapters on a sidebar rail, glass panels over a slow gold/crimson aurora ===== */
+:root{--bg:light-dark(#f7f3ea,#050d1f);--panel:light-dark(rgba(255,255,255,.82),rgba(16,33,68,.72));--ink:light-dark(#0b1f44,#f3ecdc);--rule:light-dark(#e2d9c6,#22355d)}
+h1,h2,h3{font-family:Outfit,Sora,'Schibsted Grotesk',sans-serif}
+body::before{content:'';position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 15% 20%,rgba(196,144,26,.22),transparent 70%),radial-gradient(35% 30% at 85% 30%,rgba(181,17,47,.16),transparent 70%),radial-gradient(45% 40% at 60% 90%,rgba(37,125,224,.14),transparent 70%);animation:aur 26s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate(4%,-3%) rotate(6deg)}}
+.panel{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.band:not(.cover){background:transparent!important}
+.chap{display:none}.chap.on{display:block;animation:chapIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes chapIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.chap>.wrap::before{content:attr(data-n);display:block;font:600 13.5px/1 'Schibsted Grotesk',sans-serif;color:var(--gold);margin-bottom:10px}
+.cover>.wrap::before{display:none!important}.cover.chap.on{display:block;min-height:calc(100vh - 44px)}.cover .wrap{min-height:calc(100vh - 120px)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:34px auto 0;padding-top:18px;border-top:1px solid var(--rule)}
+.pager button{min-width:180px}.pager .nx{background:var(--navy);color:#fff;border-color:var(--gold)}
+.prog{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--crim));z-index:20;transition:width .4s}
+.prof{border-color:var(--gold)!important;background:linear-gradient(90deg,rgba(196,144,26,.22),rgba(181,17,47,.12))!important}
+@media(min-width:1000px){
+ body{padding-left:250px}
+ body nav.sec{position:fixed;left:0;top:0;bottom:0;width:250px;flex-direction:column;gap:2px;padding:22px 14px;border-bottom:0;border-right:2px solid var(--gold);background:linear-gradient(180deg,#0b1f44,#050f24);counter-reset:c -1;overflow-y:auto}
+ body nav.sec::before{content:'';display:block;height:74px;margin:0 0 14px;background:url(logo.webp) left center/74px no-repeat}
+ body nav.sec a{counter-increment:c;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px}
+ nav.sec a::before{content:counter(c,decimal-leading-zero);font-size:12px;color:var(--gold);min-width:20px}
+ nav.sec a[aria-current=page]{background:rgba(196,144,26,.22);box-shadow:inset 3px 0 0 var(--gold)}
+ .ticker{position:sticky;top:0;z-index:4}
+}
+@media(max-width:999px){body nav.sec{position:sticky;top:0}nav.sec a[aria-current=page]{background:rgba(196,144,26,.3)}}
+.labbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 18px}.labbar input{flex:1 1 220px}
+.labgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{perspective:1200px;min-height:300px;cursor:pointer;border:0;padding:0;background:none;text-align:left;border-radius:16px}
+.card .in{position:relative;width:100%;height:100%;min-height:300px;transition:transform .6s;transform-style:preserve-3d}
+.card[aria-pressed=true] .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--rule);overflow:auto}
+.card .f{background:var(--panel);box-shadow:0 14px 30px -20px rgba(11,31,68,.5)}
+.card .b{transform:rotateY(180deg);background:linear-gradient(160deg,#0b1f44,#16336e);color:#f3ecdc;border-color:var(--gold)}
+.card .k{font-size:12.5px;color:var(--gold);font-weight:600}.card h4{font:700 19px/1.2 Outfit,sans-serif;margin:0}
+.card .fx{font:500 17px/1.45 ui-monospace,Menlo,Consolas,monospace;background:light-dark(#f3eee2,#0a1833);border-left:3px solid var(--gold);border-radius:6px;padding:10px 12px;margin:2px 0;white-space:pre-wrap;color:var(--ink)}
+.card .ex{margin-top:auto;font-size:14.5px;border-top:1px dashed var(--rule);padding-top:8px}.card .ex b{color:var(--acc)}
+.card .b p{margin:0;font-size:15px}.card .b .ex{border-color:rgba(242,236,221,.3)}.card .b .ex b{color:var(--gold)}
+.card .hint{font-size:12.5px;color:var(--mute)}.card .b .hint{color:#c9c2b0}
+@media (prefers-reduced-motion:reduce){.card .in{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav.sec{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:2px solid var(--gold);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav.sec a{flex:none;color:#f2ecdd;text-decoration:none;padding:9px 12px;border-radius:4px;font-size:14.5px}nav.sec a:hover{background:rgba(196,144,26,.25)}
+@media(max-width:900px){nav.sec{position:static}}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.tick{border-top:6px solid var(--c);position:relative;overflow:hidden}.tick::after{content:'';position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;border:14px solid var(--c);opacity:.08}.tick .px{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 14px;font-size:14.5px;margin-top:12px}.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.gl td{white-space:normal}#cmpT td{white-space:normal}.verdict{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin-top:18px;max-width:80ch}
+</style>
+<style>
+.cover{background:radial-gradient(120% 90% at 85% 10%,#16336e 0%,var(--navy) 55%,#050f24 100%);color:#f2ecdd;position:relative;overflow:hidden}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;position:relative;z-index:1}
+@media(max-width:820px){.cover .wrap{grid-template-columns:1fr}}
+.cover h1{font-size:clamp(34px,5vw,58px);color:#fff}.cover .gold{color:var(--gold)}
+.seal{position:relative;width:min(100%,400px);aspect-ratio:1;margin:auto}
+.seal img{position:absolute;inset:16%;width:68%;height:68%;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 60s linear infinite}
+.seal .orb{animation-duration:14s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.who{display:grid;gap:10px;margin-top:22px}
+.who div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid rgba(196,144,26,.45);border-radius:12px;background:rgba(255,255,255,.04)}
+.who b{font-size:18px}.who span{font-variant-numeric:tabular-nums;color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{border:1px solid rgba(242,236,221,.3);border-radius:999px;padding:5px 12px;font-size:13.5px}
+.ar{font-family:Cairo,sans-serif;font-size:17px;color:var(--gold);margin:0 0 6px}
+.ticker{background:#050f24;color:#f2ecdd;border-bottom:1px solid var(--gold);overflow:hidden;white-space:nowrap;font-size:14.5px}
+.ticker div{display:inline-block;padding:9px 0;animation:mq 38s linear infinite}.ticker span{margin:0 26px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+<header class="band cover" id="cover"><div class="wrap">
+<div>
+ <p class="ar" lang="ar" dir="rtl">الأكاديمية العربية للعلوم الإدارية والمالية والمصرفية</p>
+ <p style="margin:0 0 12px;opacity:.85">The Arab Academy for Management, Banking and Financial Sciences · DBA programme</p>
+ <h1>Basic and Technical <span class="gold">Financial Analysis</span></h1>
+ <p style="font-size:18px;max-width:52ch;margin:0">Telecom Egypt (ETEL) vs Oriental Weavers (ORWE): financials 2020–2026, fair value, market depth and chart signals on the Egyptian Exchange.</p>
+ <div class="who">
+  <div><b>Bassant Adel Sayed</b><span>Student code 22262022001</span></div>
+  <div><b>Ashraf Ismail Hussen</b><span>Student code 22252022021</span></div>
+  <div class="prof"><b>Prof. Hatem Raafat</b><span>Submitted to · Course professor</span></div>
+ </div>
+ <div class="chips"><span>Subject: Basic and Technical Financial Analysis</span><span>Data as of 9 December 2026</span><span>Prices in EGP</span></div>
+</div>
+<div class="seal" aria-hidden="false">
+ <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="194" fill="none" stroke="#c4901a" stroke-width="1.5" stroke-dasharray="2 7"/><circle cx="200" cy="200" r="178" fill="none" stroke="rgba(242,236,221,.18)" stroke-width="1"/></svg>
+ <svg class="orb" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="186" fill="none" stroke="rgba(196,144,26,.35)" stroke-width="1"/><circle cx="200" cy="14" r="9" fill="#257de0" stroke="#fff" stroke-width="2"/><circle cx="200" cy="386" r="9" fill="#f47230" stroke="#fff" stroke-width="2"/></svg>
+ <img src="logo.webp" alt="Seal of the Arab Academy for Management, Banking and Financial Sciences, founded 1988">
+</div>
+</div></header>
+<nav class="sec scroll" aria-label="Sections">
+<a href="#cover">Cover</a>
+<a href="#today">Today</a><a href="#fin">Financials 2020–26</a><a href="#report">Latest report</a><a href="#news">News</a><a href="#mkt">Market value & depth</a><a href="#fund">Fundamental</a><a href="#fv">Fair value</a><a href="#tech">Technical</a><a href="#cmp">Comparison</a><a href="#lab">Formula Lab</a><a href="#method">Notes & sources</a>
+</nav>
+<div class="ticker" aria-label="Market ticker"><div id="tk"></div></div>
+
+<header class="band" id="today"><div class="wrap">
+<p class="mute sm" style="margin:0 0 6px">EGX equity research note · Wednesday 9 December 2026 · prices in EGP</p>
+<h1>Telecom Egypt is priced for its growth; Oriental Weavers is cheap on paper but losing momentum</h1>
+<p style="max-width:75ch;margin:0">ETEL has doubled in 2026 on 44% profit growth and now trades about 10% above our blended fair value. ORWE is heading for record profits yet sits at a one-month low, below book value and roughly at fair value, with a weak chart.</p>
+<div class="board">
+ <div class="panel tick" style="--c:var(--e)">
+  <div class="mute sm">Telecom Egypt · ETEL · EGX30</div>
+  <div class="px" id="pxE">135.89</div>
+  <div class="up" style="font-weight:500">+1.14 (+0.85%) <span class="mute sm">intraday, 9 Dec, ~1:45 pm Cairo</span></div>
+  <div class="kv"><span>Previous close (8 Dec)</span><span>134.75</span><span>52-week range</span><span>48.06 – 156.00</span><span>YTD change</span><span class="up">≈ +107%</span><span>Market cap</span><span>EGP 232.0 bn</span><span>Mid-session turnover</span><span>EGP 191.7 m (top of EGX)</span></div>
+ </div>
+ <div class="panel tick" style="--c:var(--o)">
+  <div class="mute sm">Oriental Weavers · ORWE · EGX70 / EGX100</div>
+  <div class="px" id="pxO">23.10</div>
+  <div class="dn" style="font-weight:500">−0.21 (−0.90%) <span class="mute sm">close, 9 Dec</span></div>
+  <div class="kv"><span>Open / High / Low</span><span>23.31 / 23.50 / 23.01</span><span>52-week range</span><span>21.01 – 29.41</span><span>YTD change</span><span class="dn">≈ −0.6%</span><span>Market cap</span><span>EGP 15.4 bn</span><span>Volume</span><span>438,140 shares</span></div>
+ </div>
+ <div class="panel">
+  <h3>Verdict at a glance</h3>
+  <table style="--x:1" class="gl"><thead><tr><th></th><th class="e">ETEL</th><th class="o">ORWE</th></tr></thead><tbody id="glance"></tbody></table>
+  <p class="mute sm" style="margin:8px 0 0">Fair values update live from the calculators below.</p>
+ </div>
+</div>
+<p class="mute sm" style="margin-top:12px">EGX trades Sunday–Thursday. ETEL's price is the mid-session print reported at 13:44; check your broker for the official close.</p>
+</div></header>
+
+<section class="band" id="fin" style="background:var(--panel)"><div class="wrap">
+<h2>Financials 2020 → 2026</h2>
+<p class="mute" style="max-width:75ch">Consolidated, EGP billions. 2026 shows the nine-month actual (9M) and a full-year estimate (2026E) built from 9M plus last year's Q4 grown at the current run-rate (ORWE revenue uses management's raised EGP 29 bn guidance).</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px" role="group" aria-label="Company">
+<button data-co="E" aria-pressed="true">Telecom Egypt</button><button data-co="O" aria-pressed="false">Oriental Weavers</button></div>
+<div class="grid2">
+ <div><h3 id="t1">Revenue and EBITDA</h3><div class="fig" id="c1"></div></div>
+ <div><h3>Net profit attributable and EPS</h3><div class="fig" id="c2"></div></div>
+</div>
+<div class="scroll" style="margin-top:22px"><table id="finT"></table></div>
+<p class="mute sm" id="finNote"></p>
+</div></section>
+
+<style>.rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.rep li{margin:4px 0}</style>
+<section class="band" id="report"><div class="wrap">
+<h2>Latest reports</h2>
+<div class="rep">
+<div class="panel" style="border-top:6px solid var(--e)"><h3>ETEL · Q3 / 9M 2026 <span class="mute sm">released 12 Nov 2026</span></h3>
+<ul>
+<li>Q3 revenue EGP 34.2 bn (+23% YoY); Q3 EBITDA 16.5 bn (+31%), margin 48% vs 45%; Q3 net profit 8.98 bn (+39%), EPS 5.26.</li>
+<li>9M revenue 93.6 bn (+19%), led by data revenue (+30%) and international incoming calls (+25%).</li>
+<li>9M EBITDA 43.1 bn (+24%, 46% margin); net profit 24.4 bn (+44%, 26% margin); EPS 14.28.</li>
+<li>FCFF 28.0 bn (+131%, 65% of EBITDA); net debt / annualised EBITDA down to 0.8× from 1.5×.</li>
+<li>Fixed broadband 11.7 m subscribers; fixed data ARPU EGP 367 vs 307.</li>
+<li>2026 guidance maintained and being beaten; 2027 guidance: low-double-digit revenue growth, EBITDA margin low-to-mid 40s, in-service capex ~mid-20s % of sales.</li>
+</ul></div>
+<div class="panel" style="border-top:6px solid var(--o)"><h3>ORWE · Q3 / 9M 2026 <span class="mute sm">released 16 Nov 2026</span></h3>
+<ul>
+<li>9M net sales EGP 21.38 bn vs 19.46 bn (+9.9%).</li>
+<li>9M net profit attributable 2.637 bn vs 1.658 bn (+59%); including minorities 2.712 bn. Standalone profit 2.212 bn.</li>
+<li>Implied Q3: revenue ≈ 7.5 bn, attributable profit ≈ 0.73 bn (9M less H1's 1.907 bn).</li>
+<li>Q2 was a record: first EGP 1 bn+ quarter, revenue 6.96 bn (+13%), EBITDA 0.94 bn (+18%), net margin 16.1%.</li>
+<li>H1 profit included ≈ 0.3 bn of capital gains from asset sales, plus faster export-subsidy collections; adjusted H1 profit ≈ 1.7 bn.</li>
+<li>Net cash ≈ EGP 1.1 bn at June (from net debt of 1.5 bn at end-2025). 2026 revenue guidance raised to EGP 29 bn (+9% on 2025).</li>
+</ul></div>
+</div></div></section>
+
+<section class="band" id="news" style="background:var(--panel)"><div class="wrap">
+<h2>News that moves the shares</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Event</th><th>Date</th><th>Stock</th><th>Read-across</th></tr></thead><tbody id="newsT"></tbody></table></div>
+</div></section>
+
+<style>.depth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.ob{min-width:440px}.ob td{padding:4px}.ob input{width:100%;min-height:40px;padding:4px 6px;text-align:right}</style>
+<section class="band" id="mkt"><div class="wrap">
+<h2>Market value and market depth</h2>
+<div class="scroll"><table class="stack" id="mvT"></table></div>
+<p class="mute sm">Enterprise value = market cap + debt − cash + minority interest. Balance-sheet items at 30 Jun 2026, the latest published balance sheet in our sources.</p>
+<div class="depth" style="margin-top:20px">
+ <div class="panel"><h3>Liquidity read</h3>
+ <p><b class="e">ETEL</b> is the most liquid name on the EGX today: EGP 191.7 m traded by mid-session, about 1–1.5 m shares a day in December, and it led weekly turnover with EGP 5.57 bn (11% of the market). The state holds 70%, so the 30% free float is deep. Large orders clear with little slippage.</p>
+ <p><b class="o">ORWE</b> traded 438 k shares today (≈ EGP 10 m), against 1–4 m shares on busy days in Aug–Sep. Its exit from the EGX30 in August cut index-fund demand. Expect a wider spread and more slippage; work orders in pieces.</p>
+ <p class="mute sm">Exchange order books (Level 2) are not published freely. Paste your broker's book on the right to draw the depth chart and measure imbalance.</p></div>
+ <div class="panel"><h3>Order-book depth tool</h3>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="obCo" aria-label="Stock"><option value="O">ORWE</option><option value="E">ETEL</option></select><span class="mute sm">Sample book around today's price. Replace it with your broker's levels.</span></div>
+ <div class="fig" id="obFig" style="min-height:220px;margin-top:10px"></div>
+ <div class="scroll"><table class="ob"><thead><tr><th>Bid qty</th><th>Bid</th><th>Ask</th><th>Ask qty</th></tr></thead><tbody id="obT"></tbody></table></div>
+ <p id="obOut" style="margin:10px 0 0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="fund" style="background:var(--panel)"><div class="wrap">
+<h2>Fundamental analysis, step by step</h2>
+<p class="mute" style="max-width:75ch">TTM = trailing twelve months to 30 Sep 2026 (9M 2026 + Q4 2025). Each ratio's equation sits beside its value.</p>
+<div class="scroll"><table class="stack" id="ratT"></table></div>
+<div class="grid2" style="margin-top:20px">
+<div class="verdict"><b class="e">ETEL:</b> profitability expanded sharply (net margin 26%, ROE ≈ 44%), leverage halved and FCFF turned strongly positive. Part of the earnings jump comes from its 44.95% stake in Vodafone Egypt and lower interest cost, which a cash-flow model alone does not capture. Dividend payout is low (DPS 1.5).</div>
+<div class="verdict"><b class="o">ORWE:</b> export volumes and pricing lifted 2026 profit, but margins are thin for a manufacturer (gross ≈ 13%) and part of the profit was one-off asset gains. ROE ≈ 16% sits below an EGP cost of equity near 28%, which is why it trades under book. Net cash and a ≈ 5% dividend yield give a floor.</div>
+</div>
+</div></section>
+
+<style>.fvgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}@media(max-width:860px){.fvgrid{grid-template-columns:1fr}}
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.inp label{font-size:13.5px;color:var(--mute);display:grid;gap:3px}.inp input{width:100%}
+.scale{position:relative;height:90px;margin:18px 0 6px}.scale .bar{position:absolute;left:0;right:0;top:44px;height:4px;background:var(--rule)}
+.mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:13px;white-space:nowrap}.mk i{display:block;width:2px;height:22px;margin:4px auto 0;background:currentColor}
+.big{font-size:clamp(36px,5vw,52px);font-weight:700;line-height:1}</style>
+<section class="band" id="fv"><div class="wrap">
+<h2>Fair value: six models, one blended number</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px" role="group" aria-label="Company for fair value"><button data-fv="E" aria-pressed="true">Telecom Egypt</button><button data-fv="O" aria-pressed="false">Oriental Weavers</button><span style="width:12px"></span><span role="group" aria-label="Scenario" style="display:flex;gap:8px;flex-wrap:wrap"><button data-sc="bear" aria-pressed="false">Bear</button><button data-sc="base" aria-pressed="true">Base</button><button data-sc="bull" aria-pressed="false">Bull</button></span><button id="fvReset">Reset inputs</button></div>
+<div class="fvgrid">
+ <div class="panel"><h3>Inputs</h3><div class="inp" id="fvIn"></div>
+ <p class="mute sm">Rates in %, money in EGP bn except per-share items. Defaults: Rf = Egypt 10-year yield ≈ 23%, equity risk premium 6%, after the CBE's 100 bp hike to 20% in late October.</p></div>
+ <div class="panel"><div class="mute sm">Blended fair value per share</div><div class="big" id="fvBig">–</div><div id="fvUp" style="font-weight:500"></div>
+ <div class="fig" id="gauge" style="min-height:190px;margin-top:8px"></div><div class="scale" id="fvScale"></div>
+ <div class="scroll"><table id="fvT"></table></div></div>
+</div>
+</div></section>
+
+<style>.ta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}ol.steps li{margin:6px 0}</style>
+<section class="band" id="tech" style="background:var(--panel)"><div class="wrap">
+<h2>Technical analysis, step by step</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px" role="group" aria-label="Company for technicals"><button data-ta="E" aria-pressed="true">Telecom Egypt</button><button data-ta="O" aria-pressed="false">Oriental Weavers</button></div>
+<div class="ta">
+ <div><h3>Price path 2026 with key levels</h3><div class="fig" id="pxFig" style="min-height:320px"></div><p class="mute sm">Dots are reported closes from dated sources (not a full daily series). Dashed lines: support and resistance; dotted: Fibonacci retracements.</p></div>
+ <div class="panel"><h3>Reading the chart</h3><ol class="steps" id="taSteps"></ol></div>
+</div>
+<div class="ta" style="margin-top:20px">
+ <div class="panel"><h3>Levels table</h3><div class="scroll"><table id="lvT"></table></div></div>
+ <div class="panel"><h3>Indicator calculator</h3>
+ <p class="mute sm" style="margin-top:0">Paste daily closes, oldest first. Preloaded: ETEL closes 13 Sep – 7 Oct 2026 (sample window). Paste the last 30–60 sessions from your platform for current readings.</p>
+ <textarea id="cl" rows="3" style="width:100%" aria-label="Closing prices">127.31 127 132 131.3 133 131.51 134.3 137.5 138.06 135.99 133 136 134.74 134 138.71 150.08 151 149.88 148</textarea>
+ <div class="scroll"><table id="indT" style="margin-top:10px"></table></div></div>
+</div>
+</div></section>
+
+<section class="band" id="cmp"><div class="wrap">
+<h2>Head-to-head</h2>
+<div class="grid2" style="margin-bottom:22px;align-items:center">
+ <div><h3>Investment scorecard (our scores, 0–10)</h3><div class="fig" id="radar" style="min-height:360px"></div></div>
+ <div class="panel"><h3>How the scores were set</h3><div class="scroll"><table id="scT"></table></div><p class="mute sm">Hover a point on the radar for the reason. Scores are the authors' judgement from the ratios on this page.</p></div>
+</div>
+<div class="grid2">
+ <div><h3>Growth since 2020 (index, 2020 = 100)</h3><div class="fig" id="ixFig"></div></div>
+ <div class="scroll"><table class="stack" id="cmpT"></table></div>
+</div>
+<div class="verdict"><b>Bottom line.</b> ETEL is the quality-and-momentum pick: compounding growth, falling leverage, strong trend, but the easy re-rating is done and it trades about 10% above our blended fair value, so new money is better added on dips toward 121–131. ORWE is the value-and-income pick: under book, about 5× earnings, net cash, 5% yield. Our blend puts it near fair value because its ROE sits under its cost of equity, and its chart is still falling. A close back above ≈ 24.8 would be the first sign that sellers are done. This is analysis, not investment advice; I'm not a financial adviser.</div>
+</div></section>
+
+<section class="band" id="lab"><div class="wrap">
+<h2>Formula Lab: every equation in plain words</h2>
+<p style="max-width:75ch">Each card gives the equation in simple words, the reason we used it in this project, and a worked example with the real numbers from this report. Tap a card to flip between the formula and its explanation.</p>
+<div class="labbar">
+ <div role="group" aria-label="Example company" style="display:flex;gap:8px;flex-wrap:wrap"><button data-lab="E" aria-pressed="true">Examples: ETEL</button><button data-lab="O" aria-pressed="false">Examples: ORWE</button></div>
+ <div role="group" aria-label="Filter" style="display:flex;gap:8px;flex-wrap:wrap" id="labF"></div>
+ <input id="labQ" type="search" placeholder="Search a formula, e.g. RSI" aria-label="Search formulas">
+</div>
+<div class="labgrid" id="labG"></div>
+</div></section>
+<section class="band" id="method" style="background:var(--panel)"><div class="wrap">
+<h2>Data notes and sources</h2>
+
+<ul class="sm" style="max-width:90ch">
+<li>ETEL 2020 profit (4.9 bn) and EPS are company-reported; 2021–2023 profit and gross/operating lines from S&P Global data via StockAnalysis; 2024–2026 from company releases. 2020 EBITDA–2024 EBITDA from StockAnalysis; 2025 EBITDA 47.5 bn company-reported.</li>
+<li>ORWE 2020 attributable profit = 1.11 bn total less 0.174 bn minorities. 2021–2023 profit from S&P Global data via StockAnalysis; 2024–2026 company-reported attributable profit via Arab Finance. Bases differ slightly (employee profit share treatment). ORWE's nine-month EPS was reported as 3.33 after the employee share; our EPS divides profit by 665.1 m shares.</li>
+<li>2026E figures, TTM EBITDA for ORWE (H1 2026 EBITDA ≈ 1.9 bn × 2) and all model inputs are our estimates; edit them in the calculator.</li>
+<li>YTD changes use start-of-year prices derived from MarketScreener's year-to-date percentages.</li>
+</ul>
+<h3>Sources</h3>
+<ul class="sm" id="src" style="max-width:90ch"></ul>
+<p class="mute sm">Not investment advice. Figures were gathered from public sources on 9 Dec 2026; verify with EGX disclosures before trading.</p>
+</div></section>
+
+<footer class="band cover" style="padding-block:28px"><div class="wrap" style="grid-template-columns:auto 1fr;align-items:center">
+<img src="logo.webp" alt="" width="84" height="84" style="width:84px;height:84px">
+<div><b>Basic and Technical Financial Analysis</b> · DBA project, The Arab Academy for Management, Banking and Financial Sciences<br><span style="opacity:.85">Submitted to Prof. Hatem Raafat · Bassant Adel Sayed (22262022001) · Ashraf Ismail Hussen (22252022021) · December 2026 · Not investment advice.</span></div>
+</div></footer>
+<div class="tip" id="tip"></div><div class="prog" id="prog"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+const f=(x,d=2)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(x,d=1)=>x==null||isNaN(x)?'–':(x>0?'+':'')+(x*100).toFixed(d)+'%';
+const tip=$('#tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'};
+const hideTip=()=>tip.style.opacity=0;
+
+/* ---------- DATA (EGP bn unless noted) ---------- */
+const Y=['2020','2021','2022','2023','2024','2025','9M 2026','2026E'];
+const D={
+E:{name:'Telecom Egypt',tk:'ETEL',col:'--e',px:135.89,sh:1.70707,
+ rev:[31.9,37.09,44.27,56.68,81.68,106.67,93.57,127.9],
+ ebitda:[11.17,12.81,16.86,21.92,32.01,47.5,43.14,59.4],
+ gp:[null,14.99,17.79,22.39,30.49,44.84,null,null],
+ oi:[null,7.69,9.46,12.27,17.38,29.55,28.70,null],
+ np:[4.9,7.47,7.88,9.98,10.10,22.55,24.39,31.1],
+ dps:[0.5,1.0,1.25,1.5,1.5,1.5,null,null],
+ nd:[null,14.25,25.13,39.43,74.79,64.21,64.86,null],
+ eq:[null,43.30,46.27,50.89,45.94,63.69,73.67,null],
+ ttm:{rev:122.2,ebitda:56.14,np:29.99,eqAvg:68.68,bvps:43.13,cash:7.97,debt:72.83,mi:0,dps:1.5,gpm:0.42},
+ fv:{rf:23,beta:0.7,erp:6,kd:22,tax:22.5,fcff:30,g1:15,n:5,gt:10,pe:8,evm:5.5,gpb:10,gd:10,eps26:18.2,w:[35,25,30,10,0,0]},
+},
+O:{name:'Oriental Weavers',tk:'ORWE',col:'--o',px:23.10,sh:0.66511,
+ rev:[9.49,11.40,13.26,17.66,24.29,26.62,21.38,29.0],
+ ebitda:[null,null,null,null,null,null,1.9,3.8],
+ gp:[null,1.83,1.26,2.55,3.10,3.35,null,null],
+ oi:[null,1.29,1.28,1.99,2.64,2.38,null,null],
+ np:[0.936,0.793,1.373,1.057,2.192,2.189,2.637,3.09],
+ dps:[null,1.0,0.6,1.25,null,1.25,null,null],
+ nd:[null,null,null,null,null,1.455,-1.14,null],
+ eq:[null,null,null,null,null,18.87,20.04,null],
+ ttm:{rev:28.5,ebitda:3.8,np:3.168,eqAvg:19.45,bvps:30.13,cash:7.07,debt:8.42,mi:1.73,dps:1.25,gpm:0.13},
+ fv:{rf:23,beta:0.8,erp:6,kd:24,tax:22.5,fcff:2.6,g1:12,n:5,gt:9,pe:6.5,evm:4.5,gpb:9,gd:9,eps26:4.65,w:[35,25,30,10,0,0]},
+}};
+for(const k in D){const d=D[k];d.mc=d.px*d.sh;d.ev=d.mc+d.ttm.debt-d.ttm.cash+d.ttm.mi;d.eps=d.ttm.np/d.sh;d.nd=d.nd}
+
+/* ---------- SVG chart helpers ---------- */
+function bars(el,labels,series,opt={}){
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight||300,narrow=W<520;
+  const m={l:44,r:10,t:16,b:36},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const all=series.flatMap(s=>s.v).filter(v=>v!=null),mx=Math.max(...all)*1.08||1;
+  const gw=iw/labels.length,bw=Math.min(26,(gw-8)/series.length-2);
+  const y=v=>m.t+ih-(v/mx)*ih;let g='';
+  for(let i=0;i<=4;i++){const v=mx*i/4,yy=y(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="${css('--rule')}"/><text x="${m.l-6}" y="${yy+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${v>=10?v.toFixed(0):v.toFixed(1)}</text>`}
+  labels.forEach((L,i)=>{const cx=m.l+gw*i+gw/2,tot=series.length*(bw+2);
+   series.forEach((s,j)=>{const v=s.v[i];if(v==null)return;const x=cx-tot/2+j*(bw+2),yy=y(v),h=m.t+ih-yy;
+    const est=String(L).includes('E');
+    g+=`<path d="M${x},${m.t+ih}V${yy+Math.min(4,h)}q0,-4 4,-4h${bw-8}q4,0 4,4V${m.t+ih}Z" fill="${css(s.c)}" ${est?'fill-opacity=".45" stroke="'+css(s.c)+'" stroke-dasharray="3 2"':''} data-t="${s.n} · ${L}: ${f(v,2)}${s.u||' bn'}"/>`});
+   g+=`<text x="${cx}" y="${H-12}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${narrow?String(L).replace('9M 20','9M').replace('20',"'"):L}</text>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.aria||'bar chart'}">${g}</svg>`;
+  el.querySelectorAll('[data-t]').forEach(p=>{p.onmousemove=e=>showTip(e,p.dataset.t);p.onmouseleave=hideTip});
+  if(opt.legend){}};
+ el._d=draw;draw();if(!el._ro){el._ro=new ResizeObserver(()=>el._d());el._ro.observe(el)}
+}
+function lines(el,xs,series,opt={}){
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight||300,m={l:48,r:opt.r||64,t:14,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const vals=series.flatMap(s=>s.p.map(p=>p[1])).concat((opt.levels||[]).map(l=>l.v));
+  let lo=opt.min??Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+  const x0=opt.x0??xs[0],x1=opt.x1??xs[xs.length-1];
+  const X=v=>m.l+(v-x0)/(x1-x0)*iw,Yv=v=>m.t+ih-(v-lo)/(hi-lo)*ih;let g='';
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="${css('--rule')}"/><text x="${m.l-6}" y="${Yv(v)+4}" text-anchor="end" font-size="12" fill="${css('--mute')}">${v.toFixed(v<50?1:0)}</text>`}
+  (opt.ticks||[]).forEach(t=>{g+=`<text x="${X(t[0])}" y="${H-10}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${t[1]}</text>`});
+  (opt.levels||[]).forEach(l=>{const yy=Yv(l.v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="${css(l.c)}" stroke-width="1.2" stroke-dasharray="${l.d}"/><text x="${W-m.r+4}" y="${yy+4}" font-size="11.5" fill="${css('--ink')}">${l.v.toFixed(2)}</text>`});
+  series.forEach(s=>{const d=s.p.map((p,i)=>(i?'L':'M')+X(p[0])+','+Yv(p[1])).join('');
+   g+=`<path d="${d}" fill="none" stroke="${css(s.c)}" stroke-width="2"/>`;
+   s.p.forEach(p=>g+=`<circle cx="${X(p[0])}" cy="${Yv(p[1])}" r="5" fill="${css(s.c)}" stroke="${css('--panel')}" stroke-width="2" data-t="${s.n} · ${p[2]||''}: ${f(p[1],2)}"/>`);
+   if(opt.endLabel){const p=s.p[s.p.length-1];g+=`<text x="${X(p[0])+8}" y="${Yv(p[1])+4}" font-size="12.5" fill="${css('--ink')}">${s.n}</text>`}});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.aria||'line chart'}">${g}</svg>`;
+  el.querySelectorAll('[data-t]').forEach(p=>{p.onmousemove=e=>showTip(e,p.dataset.t);p.onmouseleave=hideTip})};
+ el._d=draw;draw();if(!el._ro){el._ro=new ResizeObserver(()=>el._d());el._ro.observe(el)}
+}
+const press=(sel,b)=>$$(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
+
+/* ---------- FINANCIALS ---------- */
+function fin(k){const d=D[k];
+ const s2=k==='E'?[{n:'Revenue',c:d.col,v:d.rev},{n:'EBITDA',c:'--mute',v:d.ebitda}]:[{n:'Revenue',c:d.col,v:d.rev},{n:'Gross profit',c:'--mute',v:d.gp}];
+ $('#t1').textContent=k==='E'?'Revenue and EBITDA':'Revenue and gross profit';
+ bars($('#c1'),Y,s2,{aria:'revenue chart'});
+ bars($('#c2'),Y,[{n:'Net profit',c:d.col,v:d.np}],{aria:'net profit chart'});
+ const r=(lab,arr,dg=2,fn)=>`<tr><td>${lab}</td>${arr.map(v=>`<td>${v==null?'–':fn?fn(v):f(v,dg)}</td>`).join('')}</tr>`;
+ const eps=d.np.map(v=>v/d.sh),nm=d.np.map((v,i)=>d.rev[i]?v/d.rev[i]:null),em=d.ebitda.map((v,i)=>v&&d.rev[i]?v/d.rev[i]:null);
+ const gr=d.rev.map((v,i)=>i&&i<6?v/d.rev[i-1]-1:(i===7?v/d.rev[5]-1:null));
+ $('#finT').innerHTML=`<thead><tr><th>${d.tk} · EGP bn</th>${Y.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>`+
+ r('Revenue',d.rev)+r('Revenue growth',gr,1,pct)+r('Gross profit',d.gp)+r('EBITDA',d.ebitda)+r('EBITDA margin',em,1,v=>(v*100).toFixed(1)+'%')+r('Operating profit',d.oi)+r('Net profit attributable',d.np)+r('Net margin',nm,1,v=>(v*100).toFixed(1)+'%')+r('EPS (EGP)',eps)+r('Dividend / share (EGP)',d.dps)+r('Net debt (− = net cash)',d.nd)+r('Shareholders’ equity',d.eq)+'</tbody>';
+ $('#finNote').textContent=k==='E'?'Balance-sheet column under 9M 2026 is at 30 Jun 2026. 2025 profit more than doubled on operations and a 71% jump in Vodafone Egypt income. 2024 profit was hit by FX revaluation of dollar debt after the March 2024 devaluation.':'ORWE EBITDA history is not shown because our sources disagree; 9M 2026 column shows H1 EBITDA (≈1.9 bn) and 2026E annualises it. 2024 revenue jumped 38% as the March 2024 devaluation lifted export prices in EGP. Balance-sheet column under 9M 2026 is at 30 Jun 2026.';
+}
+$$('[data-co]').forEach(b=>b.onclick=()=>{press('[data-co]',b);fin(b.dataset.co)});
+
+/* ---------- NEWS ---------- */
+const news=[
+['Shares up 0.85% to 135.9, top EGX liquidity (EGP 191.7 m) while EGX30 fell 1.15%','9 Dec 2026','E','Relative strength on a down day: buyers defending the post-results recovery.'],
+['Completes two landings of its 200 km Sharm El Sheikh–Ras Ghareb subsea cable','5 Dec 2026','E','Adds to 15 subsea cables and 12 terrestrial routes; supports international wholesale revenue.'],
+['Tejas Networks to supply optical transport for backbone upgrade','2 Dec 2026','E','Part of the ≈ $150 m/yr network upgrade within capex guidance.'],
+['Raises 2026 revenue guidance to EGP 29 bn','20 Nov 2026','O','Guidance up despite weak shares; market doubts sustainability of export subsidies and one-offs.'],
+['9M 2026 results: attributable profit +59% to EGP 2.64 bn','16 Nov 2026','O','Strong headline, but includes asset-sale gains; stock kept sliding after the release.'],
+['Q3 2026 results: 9M net profit +44% to EGP 24.4 bn, ahead of guidance','12 Nov 2026','E','Confirms the earnings story; stock rebounded from ≈ 117–121 early November lows.'],
+['Egypt Market Week: 40 partners from 15 countries','1–5 Nov 2026','O','Export order pipeline for 2027 collections.'],
+['2027 budget: low-double-digit revenue growth, EBITDA margin low-to-mid 40s','5 Nov 2026','E','Slower growth than 2026 and margin guided slightly lower for cost inflation.'],
+['CBE hikes rates 100 bp to 20% overnight deposit, first hike since March 2024','late Oct 2026','Both','Raises discount rates for all EGX equities; risk-off amid the regional conflict.'],
+['Removed from the EGX30 index','30 Aug 2026','O','Loss of index-tracker demand, lower liquidity.'],
+['Joins FTSE Russell Emerging Markets index after mid-cap upgrade','22 Aug 2026','E','Brought foreign passive inflows; part of the 2026 re-rating.'],
+['Record Q2: first EGP 1 bn+ quarterly profit','11 Aug 2026','O','Driven by US/Europe volumes (+20%) and faster export-subsidy collection.'],
+['Drops Regional Data Hub stake sale to Helios Investments','16 Jul 2026','E','Keeps the data-centre asset; no one-off cash inflow.'],
+];
+$('#newsT').innerHTML=news.map(n=>`<tr><td>${n[0]}</td><td>${n[1]}</td><td class="${n[2]==='E'?'e':n[2]==='O'?'o':''}" style="font-weight:500">${n[2]==='E'?'ETEL':n[2]==='O'?'ORWE':'Both'}</td><td>${n[3]}</td></tr>`).join('');
+
+/* ---------- MARKET VALUE ---------- */
+const E=D.E,O=D.O;
+const mvRows=[['Shares outstanding (m)',E.sh*1000,O.sh*1000,0],['Last price (EGP)',E.px,O.px,2],['Market cap (EGP bn)',E.mc,O.mc,1],['Market cap (US$ m, ≈ EGP 52.4/$ implied)',E.mc/52.4*1000,O.mc/52.4*1000,0],['Total debt (EGP bn)',E.ttm.debt,O.ttm.debt,2],['Cash (EGP bn)',E.ttm.cash,O.ttm.cash,2],['Minority interest (EGP bn)',E.ttm.mi,O.ttm.mi,2],['Enterprise value (EGP bn)',E.ev,O.ev,1],['Free float',null,null,0,'30% (Govt 70%)','Khamis family controls'],['Index membership',null,null,0,'EGX30, FTSE EM','EGX70 EWI, EGX100, EGX33 Shariah']];
+$('#mvT').innerHTML=`<thead><tr><th>Item</th><th class="e">ETEL</th><th class="o">ORWE</th></tr></thead><tbody>`+mvRows.map(r=>`<tr><td>${r[0]}</td><td>${r[4]||f(r[1],r[3])}</td><td>${r[5]||f(r[2],r[3])}</td></tr>`).join('')+'</tbody>';
+
+/* order book tool (sample levels, labelled) */
+const sampleOB={O:[[52000,23.09,23.12,41000],[88000,23.05,23.15,63000],[120000,23.01,23.20,95000],[150000,22.95,23.30,140000],[210000,22.80,23.50,180000]],
+E:[[9000,135.80,135.95,7500],[15000,135.60,136.20,12000],[22000,135.20,136.50,20000],[30000,134.80,137.00,26000],[41000,134.00,138.00,35000]]};
+let ob={O:sampleOB.O.map(r=>[...r]),E:sampleOB.E.map(r=>[...r])};
+function obRender(){const k=$('#obCo').value,b=ob[k];
+ $('#obT').innerHTML=b.map((r,i)=>`<tr>${r.map((v,j)=>`<td><input type="number" step="any" value="${v}" data-i="${i}" data-j="${j}" aria-label="${['Bid qty','Bid','Ask','Ask qty'][j]} level ${i+1}"></td>`).join('')}</tr>`).join('');
+ $$('#obT input').forEach(inp=>inp.oninput=()=>{ob[k][+inp.dataset.i][+inp.dataset.j]=parseFloat(inp.value)||0;obCalc();if(window.labRender)labRender()});obCalc()}
+function obCalc(){const k=$('#obCo').value,b=ob[k],el=$('#obFig');
+ const bq=b.reduce((a,r)=>a+r[0],0),aq=b.reduce((a,r)=>a+r[3],0),mid=(b[0][1]+b[0][2])/2,sp=(b[0][2]-b[0][1])/mid,imb=(bq-aq)/(bq+aq);
+ const bv=b.reduce((a,r)=>a+r[0]*r[1],0),av=b.reduce((a,r)=>a+r[3]*r[2],0);
+ $('#obOut').innerHTML=`Spread <b>${(sp*100).toFixed(2)}%</b> · Bid depth ${f(bq,0)} sh (EGP ${f(bv/1e6,2)} m) · Ask depth ${f(aq,0)} sh (EGP ${f(av/1e6,2)} m) · Imbalance <b class="${imb>0?'up':'dn'}">${pct(imb)}</b> ${imb>0.1?'— buyers heavier':imb<-0.1?'— sellers heavier':'— balanced'}`;
+ const draw=()=>{const W=el.clientWidth,H=el.clientHeight||220,m={l:50,r:10,t:10,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const bids=[...b].sort((x,y)=>y[1]-x[1]),asks=[...b].sort((x,y)=>x[2]-y[2]);
+  let cb=0,ca=0;const bp=bids.map(r=>[r[1],cb+=r[0]]),ap=asks.map(r=>[r[2],ca+=r[3]]);
+  const lo=Math.min(...bp.map(p=>p[0])),hi=Math.max(...ap.map(p=>p[0])),mq=Math.max(cb,ca)*1.1;
+  const X=v=>m.l+(v-lo)/(hi-lo)*iw,Yq=q=>m.t+ih-q/mq*ih;
+  const step=(pts,start)=>{let d=`M${X(start)},${Yq(0)}`;let prevQ=0;pts.forEach(p=>{d+=`L${X(p[0])},${Yq(prevQ)}L${X(p[0])},${Yq(p[1])}`;prevQ=p[1]});return d};
+  const db=step(bp,bp[0][0]),da=step(ap,ap[0][0]);
+  const close=(d,pts)=>d+`L${X(pts[pts.length-1][0])},${Yq(0)}Z`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Depth chart"><path d="${close(db,bp)}" fill="${css('--good')}" fill-opacity=".18" stroke="${css('--good')}" stroke-width="2"/><path d="${close(da,ap)}" fill="${css('--bad')}" fill-opacity=".18" stroke="${css('--bad')}" stroke-width="2"/><text x="${m.l}" y="${H-8}" font-size="12" fill="${css('--mute')}">${lo.toFixed(2)}</text><text x="${W-m.r}" y="${H-8}" text-anchor="end" font-size="12" fill="${css('--mute')}">${hi.toFixed(2)}</text><text x="${X(mid)}" y="${H-8}" text-anchor="middle" font-size="12" fill="${css('--ink')}">mid ${mid.toFixed(2)}</text><text x="${m.l+4}" y="${m.t+14}" font-size="12" fill="${css('--good')}">Bids (cumulative)</text><text x="${W-m.r-4}" y="${m.t+14}" text-anchor="end" font-size="12" fill="${css('--bad')}">Asks (cumulative)</text></svg>`};
+ el._d=draw;draw();if(!el._ro){el._ro=new ResizeObserver(()=>el._d());el._ro.observe(el)}}
+$('#obCo').onchange=obRender;
+
+/* ---------- RATIOS ---------- */
+const rat=d=>{const t=d.ttm;return{pe:d.px/d.eps,pb:d.px/t.bvps,evE:d.ev/t.ebitda,evS:d.ev/t.rev,roe:t.np/t.eqAvg,nm:t.np/t.rev,em:t.ebitda/t.rev,ndE:(t.debt-t.cash)/t.ebitda,dy:t.dps/d.px,ey:d.eps/d.px,cagr:Math.pow(d.rev[5]/d.rev[0],1/5)-1,npc:Math.pow(d.np[5]/d.np[0],1/5)-1}};
+const RE=rat(E),RO=rat(O);
+const ratRows=[['EPS TTM (EGP)','Net profit_TTM / shares',E.eps,O.eps,v=>f(v,2)],['P/E TTM','Price / EPS_TTM',RE.pe,RO.pe,v=>f(v,1)+'×'],['P/B','Price / BVPS',RE.pb,RO.pb,v=>f(v,2)+'×'],['EV/EBITDA TTM','EV / EBITDA_TTM',RE.evE,RO.evE,v=>f(v,1)+'×'],['EV/Sales TTM','EV / Revenue_TTM',RE.evS,RO.evS,v=>f(v,2)+'×'],['ROE TTM','NP_TTM / avg equity',RE.roe,RO.roe,v=>(v*100).toFixed(1)+'%'],['Net margin TTM','NP / Revenue',RE.nm,RO.nm,v=>(v*100).toFixed(1)+'%'],['EBITDA margin TTM','EBITDA / Revenue',RE.em,RO.em,v=>(v*100).toFixed(1)+'%'],['Gross margin','Gross profit / Revenue',E.ttm.gpm,O.ttm.gpm,v=>(v*100).toFixed(0)+'%'],['Net debt / EBITDA','(Debt − Cash)[Jun] / EBITDA_TTM; ETEL reports 0.8× at Sep',RE.ndE,RO.ndE,v=>v<0?'net cash':f(v,2)+'×'],['Dividend yield','DPS / Price',RE.dy,RO.dy,v=>(v*100).toFixed(1)+'%'],['Earnings yield','EPS / Price',RE.ey,RO.ey,v=>(v*100).toFixed(1)+'%'],['Revenue CAGR 2020–25','(R2025/R2020)^(1/5) − 1',RE.cagr,RO.cagr,v=>(v*100).toFixed(1)+'%'],['Profit CAGR 2020–25','(NP2025/NP2020)^(1/5) − 1',RE.npc,RO.npc,v=>(v*100).toFixed(1)+'%']];
+$('#ratT').innerHTML=`<thead><tr><th>Step / ratio</th><th>Equation</th><th class="e">ETEL</th><th class="o">ORWE</th></tr></thead><tbody>`+ratRows.map((r,i)=>`<tr><td>${i+1}. ${r[0]}</td><td><code>${r[1]}</code></td><td>${r[4](r[2])}</td><td>${r[4](r[3])}</td></tr>`).join('')+'</tbody>';
+
+/* ---------- FAIR VALUE ---------- */
+const FVDEF=JSON.parse(JSON.stringify({E:E.fv,O:O.fv}));let fvK='E';
+const fields=[['rf','Risk-free Rf %'],['beta','Beta β'],['erp','Equity risk premium %'],['kd','Pre-tax cost of debt %'],['tax','Tax rate %'],['fcff','Next-year FCFF (bn)'],['g1','Stage-1 growth %'],['n','Stage-1 years'],['gt','Terminal growth %'],['pe','Target P/E ×'],['eps26','EPS 2026E'],['evm','Target EV/EBITDA ×'],['gpb','Growth for P/B %'],['gd','Dividend growth %']];
+const models=['DCF (FCFF)','Relative P/E','EV/EBITDA','Justified P/B','Graham number','Gordon DDM'];
+function fvCalc(k){const d=D[k],p=d.fv,t=d.ttm;
+ const ke=(p.rf+p.beta*p.erp)/100,Dv=t.debt,Ev=d.mc,wacc=Ev/(Ev+Dv)*ke+Dv/(Ev+Dv)*p.kd/100*(1-p.tax/100);
+ let pv=0,c=p.fcff;const g1=p.g1/100,gt=p.gt/100;for(let i=1;i<=p.n;i++){if(i>1)c*=1+g1;pv+=c/Math.pow(1+wacc,i)}
+ const tv=c*(1+gt)/(wacc-gt),pvt=tv/Math.pow(1+wacc,p.n),nd=t.debt-t.cash;
+ const roe=t.np/t.eqAvg,gb=p.gpb/100,gd=p.gd/100;
+ const v=[(pv+pvt-nd-t.mi)/d.sh,p.pe*p.eps26,(p.evm*t.ebitda-nd-t.mi)/d.sh,(roe-gb)/(ke-gb)*t.bvps,Math.sqrt(22.5*d.eps*t.bvps),t.dps*(1+gd)/(ke-gd)];
+ const ok=v.map(x=>isFinite(x)&&x>0);let sw=0,s=0;v.forEach((x,i)=>{if(ok[i]){s+=x*p.w[i];sw+=p.w[i]}});
+ return{ke,wacc,pv,pvt,v,ok,blend:sw?s/sw:NaN,roe}}
+function fvRender(){const k=fvK,d=D[k],p=d.fv,r=fvCalc(k);
+ if(!$('#fvIn').dataset.k||$('#fvIn').dataset.k!==k){$('#fvIn').dataset.k=k;
+  $('#fvIn').innerHTML=fields.map(([id,l])=>`<label>${l}<input type="number" step="any" id="fv_${id}" value="${p[id]}"></label>`).join('')+models.map((m,i)=>`<label>Weight: ${m}<input type="number" step="5" min="0" id="fw_${i}" value="${p.w[i]}"></label>`).join('');
+  fields.forEach(([id])=>$('#fv_'+id).oninput=e=>{p[id]=parseFloat(e.target.value);fvRender()});
+  models.forEach((m,i)=>$('#fw_'+i).oninput=e=>{p.w[i]=parseFloat(e.target.value)||0;fvRender()})}
+ const up=r.blend/d.px-1;$('#fvBig').textContent='EGP '+f(r.blend,2);$('#fvBig').style.color=css(d.col);
+ $('#fvUp').innerHTML=`vs price ${f(d.px,2)} → <span class="${up>=0?'up':'dn'}">${pct(up)} ${up>0.15?'· undervalued':up<-0.1?'· overvalued':'· fairly valued'}</span>`;
+ const eq=[`Ke = ${p.rf}% + ${p.beta}×${p.erp}% = ${(r.ke*100).toFixed(1)}%; WACC = ${(r.wacc*100).toFixed(1)}%; PV(stage 1) ${f(r.pv,1)} + PV(TV) ${f(r.pvt,1)} − net debt − MI`,`${p.pe}× × EPS26E ${p.eps26}`,`(${p.evm}× × ${d.ttm.ebitda} − net debt − MI) / shares`,`(ROE ${(r.roe*100).toFixed(1)}% − ${p.gpb}%)/(Ke − ${p.gpb}%) × BVPS ${d.ttm.bvps}`,`√(22.5 × ${f(d.eps,2)} × ${d.ttm.bvps})`,`${d.ttm.dps} × (1+${p.gd}%) / (Ke − ${p.gd}%)`];
+ $('#fvT').innerHTML=`<thead><tr><th>Model · working</th><th>FV</th><th>vs price</th><th>Weight</th></tr></thead><tbody>`+models.map((m,i)=>`<tr><td><b>${m}</b><br><span class="mute sm">${eq[i]}</span></td><td>${r.ok[i]?f(r.v[i],2):'n/a'}</td><td>${r.ok[i]?pct(r.v[i]/d.px-1,0):'–'}</td><td>${p.w[i]}</td></tr>`).join('')+'</tbody>';
+ const pts=r.v.filter((x,i)=>r.ok[i]&&p.w[i]>0).concat([d.px,r.blend]),lo=Math.min(...pts)*0.92,hi=Math.max(...pts)*1.05,X=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
+ $('#fvScale').innerHTML=`<div class="bar"></div>`+r.v.map((x,i)=>r.ok[i]&&p.w[i]>0?`<div class="mk mute" style="left:${X(x)};top:34px"><i style="height:14px"></i></div>`:'').join('')+`<div class="mk" style="left:${X(d.px)}">Price ${f(d.px,2)}<i></i></div><div class="mk" style="left:${X(r.blend)};top:50px;color:${css(d.col)};font-weight:700"><i style="margin:0 auto 4px"></i>FV ${f(r.blend,2)}</div>`;
+ gauge(up,d);glance();if(window.labRender)labRender()}
+$$('[data-fv]').forEach(b=>b.onclick=()=>{press('[data-fv]',b);fvK=b.dataset.fv;fvRender()});
+$('#fvReset').onclick=()=>{D.E.fv=JSON.parse(JSON.stringify(FVDEF.E));D.O.fv=JSON.parse(JSON.stringify(FVDEF.O));$('#fvIn').dataset.k='';fvRender()};
+
+function glance(){const a=fvCalc('E'),b=fvCalc('O'),ua=a.blend/E.px-1,ub=b.blend/O.px-1;
+ const rows=[['Blended fair value',f(a.blend,2),f(b.blend,2)],['Upside / downside',`<span class="${ua>=0?'up':'dn'}">${pct(ua)}</span>`,`<span class="${ub>=0?'up':'dn'}">${pct(ub)}</span>`],['P/E TTM',f(RE.pe,1)+'×',f(RO.pe,1)+'×'],['P/B',f(RE.pb,2)+'×',f(RO.pb,2)+'×'],['Trend','Up, pulling back','Down, at support'],['Stance','Hold; buy dips','Hold; wait for a base']];
+ $('#glance').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+ const ct=$('#cmpT');if(ct)ct.innerHTML=`<thead><tr><th>Metric</th><th class="e">ETEL</th><th class="o">ORWE</th><th>Edge</th></tr></thead><tbody>`+[
+ ['Revenue CAGR 2020–25',(RE.cagr*100).toFixed(1)+'%',(RO.cagr*100).toFixed(1)+'%','ETEL'],['9M 2026 profit growth','+44%','+59%','ORWE'],['Net margin TTM',(RE.nm*100).toFixed(1)+'%',(RO.nm*100).toFixed(1)+'%','ETEL'],['ROE TTM',(RE.roe*100).toFixed(1)+'%',(RO.roe*100).toFixed(1)+'%','ETEL'],['Leverage',f(RE.ndE,2)+'× ND/EBITDA','Net cash','ORWE'],['P/E TTM',f(RE.pe,1)+'×',f(RO.pe,1)+'×','ORWE'],['P/B',f(RE.pb,2)+'×',f(RO.pb,2)+'×','ORWE'],['EV/EBITDA',f(RE.evE,1)+'×',f(RO.evE,1)+'×','ORWE'],['Dividend yield',(RE.dy*100).toFixed(1)+'%',(RO.dy*100).toFixed(1)+'%','ORWE'],['Blended FV upside',pct(ua),pct(ub),ub>ua?'ORWE':'ETEL'],['YTD price','≈ +107%','≈ −0.6%','ETEL'],['Liquidity','Very high','Moderate','ETEL'],['Main risk','Govt control, capex, VFE dependence','Export subsidies, cotton/poly costs, US tariffs','–']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="${r[3]==='ETEL'?'e':r[3]==='ORWE'?'o':''}" style="font-weight:500">${r[3]}</td></tr>`).join('')+'</tbody>'}
+
+/* ---------- TECHNICAL ---------- */
+const dn=s=>{const [y,m,dd]=s.split('-').map(Number);return (Date.UTC(y,m-1,dd)-Date.UTC(2025,11,31))/864e5};
+const PX={E:[['2025-12-31',65.77],['2026-01-18',67.95],['2026-06-23',110.00],['2026-09-13',127.31],['2026-09-22',137.50],['2026-09-29',134.74],['2026-10-04',150.08],['2026-10-05',151.00],['2026-10-07',148.00],['2026-10-28',122.88],['2026-11-02',121.45],['2026-12-02',130.72],['2026-12-08',134.75],['2026-12-09',135.89]],
+O:[['2025-12-31',23.25],['2026-04-09',22.69],['2026-08-20',25.36],['2026-08-26',25.60],['2026-09-01',26.90],['2026-09-30',26.70],['2026-10-01',27.84],['2026-10-12',26.74],['2026-11-11',26.49],['2026-11-19',25.09],['2026-12-09',23.10]]};
+const fib=(h,l)=>[0.236,0.382,0.5,0.618,0.786].map(r=>[r,h-r*(h-l)]);
+const piv=(H,L,C)=>{const P=(H+L+C)/3;return{P,R1:2*P-L,S1:2*P-H,R2:P+(H-L),S2:P-(H-L)}};
+const TA={
+E:{lev:[{v:156,c:'--bad',d:'6 4',n:'Resistance: 52-week / all-time high (5 Oct)'},{v:148,c:'--bad',d:'6 4',n:'Resistance: early-Oct shelf'},{v:141.0,c:'--mute',d:'2 3',n:'Fib 61.8% of the 156 → 116.83 drop'},{v:136.4,c:'--mute',d:'2 3',n:'Fib 50% (price testing now)'},{v:131.8,c:'--mute',d:'2 3',n:'Fib 38.2% / first support'},{v:121.45,c:'--good',d:'6 4',n:'Support: 28 Oct–2 Nov base'},{v:116.83,c:'--good',d:'6 4',n:'Support: 2 Nov intraday low'}],
+ steps:['<b>Trend (primary):</b> strongly up. Price went from ≈ 66 at the start of the year to a 156 peak on 5 Oct (+137%), above every longer-term average.','<b>Correction:</b> a 25% pullback to 116.83 on 2 Nov after the high; normal profit-taking after a parabolic run, and it held above the 52-week Fibonacci 38.2% zone (114.8).','<b>Structure now:</b> higher low at ≈ 117–121, then a rebound to 135.9: a higher-low recovery, bullish while 121 holds.','<b>Retracement test:</b> the bounce has retraced ≈ 50% of the Oct–Nov drop (136.4). 141 (61.8%) is the level that decides whether the full high is retested.','<b>Volume / momentum:</b> leads market turnover and rose on a down day (EGX30 −1.15%): relative strength is positive.','<b>Plan:</b> buy-on-dips zone 128–131; stop on a daily close below 121; targets 141, then 148–150. A close above 141 opens 156.'],
+ pv:null},
+O:{lev:[{v:29.41,c:'--bad',d:'6 4',n:'Resistance: 52-week high'},{v:27.84,c:'--bad',d:'6 4',n:'Resistance: 1 Oct swing high'},{v:26.75,c:'--bad',d:'6 4',n:'Resistance: 1-month high'},{v:24.76,c:'--mute',d:'2 3',n:'1-month average (pivot of the range)'},{v:24.22,c:'--mute',d:'2 3',n:'Fib 61.8% of 21.01 → 29.41'},{v:23.01,c:'--good',d:'6 4',n:'Support: 1-month low (tested today)'},{v:22.81,c:'--mute',d:'2 3',n:'Fib 78.6%'},{v:21.01,c:'--good',d:'6 4',n:'Support: 52-week low'}],
+ steps:['<b>Trend (primary):</b> sideways for the year (≈ 23.25 start, 23.10 now) inside a 21–29.4 range.','<b>Trend (secondary):</b> down since the 1 Oct high of 27.84: lower highs (26.74, 26.49, 25.09) and lower lows, −17% in ten weeks.','<b>Retracement:</b> price is below the 61.8% Fibonacci (24.22) of the 52-week range: bulls have lost the range midpoint. Next Fib support 22.81, then the 21.01 low.','<b>Momentum:</b> today printed the one-month low (23.01) on below-average volume (438 k vs 1–4 m on busy days): selling is persistent but not panicked, which often precedes a base.','<b>Pivots for 10 Dec</b> from today’s H/L/C: see the table. Trading below P keeps the short-term bias down.','<b>Plan:</b> no chase. Accumulate in small lots at 22.8–23.0 with a stop under 21.0, or wait for a daily close above 24.8 (1-month mean) to confirm a turn. Targets 26.7, then 27.8.'],
+ pv:piv(23.50,23.01,23.10)}};
+let taK='E';
+function taRender(){const k=taK,d=D[k],t=TA[k];
+ const pts=PX[k].map(p=>[dn(p[0]),p[1],p[0]]);
+ lines($('#pxFig'),pts.map(p=>p[0]),[{n:d.tk,c:d.col,p:pts}],{x0:0,x1:dn('2026-12-31'),levels:t.lev,ticks:[[0,'Jan'],[dn('2026-04-01'),'Apr'],[dn('2026-07-01'),'Jul'],[dn('2026-10-01'),'Oct'],[dn('2026-12-31'),'Dec']],aria:d.tk+' price path'});
+ $('#taSteps').innerHTML=t.steps.map(s=>`<li>${s}</li>`).join('');
+ let rows=t.lev.map(l=>`<tr><td>${l.n}</td><td>${f(l.v,2)}</td><td>${pct(l.v/d.px-1)}</td></tr>`).join('');
+ if(t.pv)rows+=Object.entries(t.pv).map(([a,v])=>`<tr><td>Classic pivot ${a} (next session)</td><td>${f(v,2)}</td><td>${pct(v/d.px-1)}</td></tr>`).join('');
+ $('#lvT').innerHTML=`<thead><tr><th>Level</th><th>Price</th><th>From last</th></tr></thead><tbody>${rows}</tbody>`}
+$$('[data-ta]').forEach(b=>b.onclick=()=>{press('[data-ta]',b);taK=b.dataset.ta;taRender()});
+
+function ema(a,n){const k=2/(n+1);let e=a[0];return a.map((v,i)=>i?e=v*k+e*(1-k):e)}
+function ind(){const c=$('#cl').value.split(/[\s,;]+/).map(Number).filter(v=>v>0),n=c.length,last=c[n-1];
+ const sma=p=>n>=p?c.slice(-p).reduce((a,b)=>a+b,0)/p:NaN;
+ let rsi=NaN;if(n>14){let g=0,l=0;for(let i=1;i<=14;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}g/=14;l/=14;for(let i=15;i<n;i++){const d=c[i]-c[i-1];g=(g*13+Math.max(d,0))/14;l=(l*13+Math.max(-d,0))/14}rsi=l===0?100:100-100/(1+g/l)}
+ const m12=ema(c,12),m26=ema(c,26),macd=m12.map((v,i)=>v-m26[i]),sig=ema(macd,9),mL=macd[n-1],sL=sig[n-1];
+ const p20=Math.min(20,n),s20=c.slice(-p20).reduce((a,b)=>a+b,0)/p20,sd=Math.sqrt(c.slice(-p20).reduce((a,b)=>a+(b-s20)**2,0)/p20);
+ const roc=n>10?last/c[n-11]-1:NaN;window.IND={n,last,sma10:sma(10),rsi,mL,sL,s20,sd,p20};if(window.labRender)labRender();
+ const R=[['Observations',n,''],['Last close',f(last,2),''],['SMA 10',f(sma(10),2),last>sma(10)?'price above → short-term up':'price below → short-term down'],['SMA 20',f(sma(20),2),isNaN(sma(20))?'needs 20 closes':last>sma(20)?'above → up':'below → down'],['RSI 14 (Wilder)',f(rsi,1),isNaN(rsi)?'needs 15+ closes':rsi>70?'overbought':rsi<30?'oversold':'neutral'],['MACD (12,26) / signal',`${f(mL,2)} / ${f(sL,2)}`,(n<35?'indicative only (<35 closes) · ':'')+(mL>sL?'bullish':'bearish')],[`Bollinger (${p20}, 2σ)`,`${f(s20-2*sd,2)} – ${f(s20+2*sd,2)}`,last>s20+2*sd?'above upper band':last<s20-2*sd?'below lower band':'inside bands'],['ROC 10',pct(roc),roc>0?'positive momentum':'negative momentum']];
+ $('#indT').innerHTML=`<thead><tr><th>Indicator</th><th>Value</th><th>Signal</th></tr></thead><tbody>`+R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="white-space:normal;text-align:left">${r[2]}</td></tr>`).join('')+'</tbody>'}
+$('#cl').oninput=ind;
+
+/* ---------- COMPARISON INDEX ---------- */
+function ix(){const yrs=[0,1,2,3,4,5],mk=(a)=>yrs.map(i=>[i,a[i]/a[0]*100,Y[i]]);
+ lines($('#ixFig'),yrs,[{n:'ETEL revenue',c:'--e',p:mk(E.rev)},{n:'ORWE revenue',c:'--o',p:mk(O.rev)}],{x0:0,x1:5,min:80,r:110,endLabel:true,ticks:yrs.map(i=>[i,Y[i]]),aria:'Revenue index'})}
+
+/* ---------- SOURCES ---------- */
+const src=[['Investing.com – ETEL & ORWE quotes, history','https://www.investing.com/equities/telecom-egypt'],['Mubasher – ETEL tops liquidity, 9 Dec 2026','https://www.mubasher.info/news/21591993/'],['Stockastic – ORWE & ETEL quotes','https://stockastic.app/en/company/ORWE'],['Telecom Egypt IR – Q3 2026, FY2025, 2027 guidance','https://ir.te.eg/'],['Quartr – Telecom Egypt Q3 2026 summary','https://quartr.com/companies/telecom-egypt-company_25617'],['Oriental Weavers IR & 2Q 2026 earnings release','https://orientalweavers.com/en/investors'],['Arab Finance – ORWE 9M 2026 results','http://arabfinance.com/en/news/newdetails/49827'],['Billionaires.Africa – ORWE guidance raised to EGP 29 bn','https://www.billionaires.africa/2026/11/22/egyptian-tycoon-yasmine-khamiss-oriental-weavers-lifts-2026-sales-target-to-524-million/'],['StockAnalysis – ETEL & ORWE financials, balance sheets','https://stockanalysis.com/quote/egx/ETEL/financials'],['MarketScreener – ETEL & ORWE quotes and news','https://www.marketscreener.com/quote/stock/TELECOM-EGYPT-COMPANY-6497886/news/'],['SubTel Forum – Sharm El Sheikh–Ras Ghareb cable','https://subtelforum.com/telecom-egypt-lands-red-sea-cable-sharm-el-sheikh/'],['Enterprise – CBE hikes 100 bp (Nov 2026)','https://enterpriseam.com/egypt/2026/11/01/cbe-hikes-for-the-first-time-since-march-2024-raising-rates-100-bps-and-moving-its-inflation-target-to-4q-2027/'],['Cbonds – Egypt 10Y yield','https://cbonds.com/indexes/24229/'],['Mubasher – ORWE 2020 results','https://english.mubasher.info/news/3769302/'],['Telecom Egypt – FY2020 results','https://ir.te.eg/en/CorporateNews/PressRelease/140/Full-year-2020-results-the-highest-revenue-and-growth-in-the-Egyptian-telecom-market']];
+$('#src').innerHTML=src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+
+
+/* ---------- GAUGE ---------- */
+let gPrev=0;
+function gauge(up,d){const el=$('#gauge');el._up=up;el._c=d.col;
+ const draw=(val)=>{const W=el.clientWidth,H=el.clientHeight||190,cx=W/2,cy=H-18,R=Math.min(W/2-20,H-36);
+  const clamp=Math.max(-0.5,Math.min(0.5,val)),ang=Math.PI*(1-(clamp+0.5));
+  const arc=(a0,a1,c)=>{const p=(a)=>[cx+R*Math.cos(a),cy-R*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M${x0},${y0}A${R},${R} 0 0 1 ${x1},${y1}" fill="none" stroke="${c}" stroke-width="16"/>`};
+  const seg=[[-0.5,-0.1,css('--bad')],[-0.1,0.15,css('--gold')],[0.15,0.5,css('--good')]];
+  let g=seg.map(([a,b,c])=>arc(Math.PI*(1-(a+0.5))-0.01,Math.PI*(1-(b+0.5))+0.01,c)).join('');
+  const nx=cx+(R-6)*Math.cos(ang),ny=cy-(R-6)*Math.sin(ang);
+  g+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="${css('--ink')}" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="${css(el._c)}" stroke="${css('--panel')}" stroke-width="3"/>`;
+  g+=`<text x="${cx-R}" y="${cy+16}" text-anchor="middle" font-size="12" fill="${css('--mute')}">−50%</text><text x="${cx+R}" y="${cy+16}" text-anchor="middle" font-size="12" fill="${css('--mute')}">+50%</text><text x="${cx}" y="${cy-R-6}" text-anchor="middle" font-size="12" fill="${css('--mute')}">0%</text>`;
+  g+=`<text x="${cx}" y="${cy-R*0.38}" text-anchor="middle" font-size="22" font-weight="700" fill="${css('--ink')}">${pct(val)}</text><text x="${cx}" y="${cy-R*0.38+18}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${val>0.15?'undervalued':val<-0.1?'overvalued':'fair zone'}</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Upside gauge ${pct(val)}">${g}</svg>`};
+ const from=gPrev,to=up,t0=performance.now(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const step=t=>{const k=reduce?1:Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);draw(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);gPrev=to;
+ el._d=()=>draw(el._up);if(!el._ro){el._ro=new ResizeObserver(()=>el._d());el._ro.observe(el)}}
+
+/* ---------- SCENARIOS ---------- */
+const SC={bear:{g1:-5,m:0.8,rf:2},base:{g1:0,m:1,rf:0},bull:{g1:5,m:1.2,rf:-2}};
+$$('[data-sc]').forEach(b=>b.onclick=()=>{press('[data-sc]',b);const sc=SC[b.dataset.sc];
+ for(const k of ['E','O']){const base=FVDEF[k],p=D[k].fv;p.g1=base.g1+sc.g1;p.pe=+(base.pe*sc.m).toFixed(2);p.evm=+(base.evm*sc.m).toFixed(2);p.rf=base.rf+sc.rf;p.gt=base.gt+(sc.g1>0?1:sc.g1<0?-1:0)}
+ $('#fvIn').dataset.k='';fvRender()});
+
+/* ---------- RADAR ---------- */
+const AX=['Growth','Profitability','Balance sheet','Valuation','Income','Momentum'];
+const SCORE={E:[8,9,6,4,3,8],O:[6,5,9,8,8,3]};
+const WHY={E:['Revenue CAGR 27%, 9M profit +44%','Net margin ≈ 25%, ROE ≈ 44%','ND/EBITDA ≈ 0.8–1.2×, falling','P/B 3.2×, ≈10% above blended FV','Yield ≈ 1.1%','+107% YTD, higher low at 117–121'],
+O:['Revenue CAGR 23%, 2026 guide +9%','Gross margin ≈ 13%, ROE ≈ 16% < Ke','Net cash ≈ EGP 1.1 bn','P/E ≈ 4.8×, P/B 0.77×','Yield ≈ 5.4%','−17% since 1 Oct, at 1-month low']};
+function radar(){const el=$('#radar');const draw=()=>{const W=el.clientWidth,H=el.clientHeight||360,cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-56,n=AX.length;
+ const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*v/10*Math.cos(a),cy+R*v/10*Math.sin(a)]};let g='';
+ [2,4,6,8,10].forEach(l=>{g+=`<polygon points="${AX.map((_,i)=>pt(i,l).join(',')).join(' ')}" fill="none" stroke="${css('--rule')}"/>`});
+ AX.forEach((a,i)=>{const [x,y]=pt(i,10),[lx,ly]=pt(i,12.2);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${css('--rule')}"/><text x="${lx}" y="${ly+4}" text-anchor="${Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end'}" font-size="12.5" fill="${css('--ink')}">${a}</text>`});
+ [['E','--e'],['O','--o']].forEach(([k,c])=>{const ps=SCORE[k].map((v,i)=>pt(i,v));g+=`<polygon points="${ps.map(p=>p.join(',')).join(' ')}" fill="${css(c)}" fill-opacity=".16" stroke="${css(c)}" stroke-width="2"/>`;
+  ps.forEach((p,i)=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${css(c)}" stroke="${css('--panel')}" stroke-width="2" data-t="${D[k].tk} · ${AX[i]} ${SCORE[k][i]}/10 — ${WHY[k][i]}"/>`)});
+ g+=`<g font-size="13"><rect x="8" y="8" width="12" height="12" rx="3" fill="${css('--e')}"/><text x="26" y="19" fill="${css('--ink')}">ETEL ${SCORE.E.reduce((a,b)=>a+b)}/60</text><rect x="8" y="28" width="12" height="12" rx="3" fill="${css('--o')}"/><text x="26" y="39" fill="${css('--ink')}">ORWE ${SCORE.O.reduce((a,b)=>a+b)}/60</text></g>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scorecard radar">${g}</svg>`;
+ el.querySelectorAll('[data-t]').forEach(p=>{p.onmousemove=e=>showTip(e,p.dataset.t);p.onmouseleave=hideTip})};
+ el._d=draw;draw();if(!el._ro){el._ro=new ResizeObserver(()=>el._d());el._ro.observe(el)}
+ $('#scT').innerHTML=`<thead><tr><th>Pillar</th><th class="e">ETEL</th><th class="o">ORWE</th></tr></thead><tbody>`+AX.map((a,i)=>`<tr><td>${a}</td><td title="${WHY.E[i]}">${SCORE.E[i]}</td><td title="${WHY.O[i]}">${SCORE.O[i]}</td></tr>`).join('')+'</tbody>'}
+
+/* ---------- TICKER + REVEAL ---------- */
+{const items=[['ETEL','135.89','+0.85%',1],['ORWE','23.10','−0.90%',0],['EGX30','mid-session','−1.15%',0],['CBE overnight deposit','20.00%','+100 bp (Oct)',2],['Egypt 10Y','≈ 23%','',2],['ETEL 9M net profit','EGP 24.4 bn','+44%',1],['ORWE 9M net profit','EGP 2.64 bn','+59%',1],['ORWE 2026 revenue guide','EGP 29 bn','raised',1]];
+ const h=items.map(i=>`<span><b>${i[0]}</b> ${i[1]} <span class="${i[3]===1?'up':i[3]===0?'dn':''}" style="margin:0">${i[2]}</span></span><span style="color:var(--gold);margin:0">◆</span>`).join('');$('#tk').innerHTML=h+h}
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+ $$('.panel,.fig,.verdict,section h2').forEach(el=>{el.classList.add('rv');io.observe(el)});
+ setTimeout(()=>$$('.rv').forEach(el=>el.classList.add('in')),4000)}
+
+
+/* ---------- FORMULA LAB ---------- */
+let labK='E',labCat='All';
+const bn=(x,d=1)=>'EGP '+f(x,d)+' bn';
+const LAB=[
+['Market value','Market capitalisation','Market cap = Share price × Number of shares','It tells us what the stock market says the whole company is worth today. It is the starting point for enterprise value and for comparing the size of ETEL and ORWE.',d=>`${f(d.px)} × ${f(d.sh*1000,0)} m shares = <b>${bn(d.mc)}</b>`],
+['Market value','Enterprise value (EV)','EV = Market cap + Debt − Cash + Minority interest','A buyer of the whole company also takes over its debt and keeps its cash. EV is the fair price tag when one company has heavy debt (ETEL) and the other has net cash (ORWE).',d=>`${f(d.mc,1)} + ${d.ttm.debt} − ${d.ttm.cash} + ${d.ttm.mi} = <b>${bn(d.ev)}</b>`],
+['Ratios','Earnings per share (EPS)','EPS = Net profit ÷ Number of shares','It shows how much profit belongs to one share, so profit can be compared with the share price. P/E, Graham and the P/E valuation all start from it.',d=>`${d.ttm.np} bn ÷ ${f(d.sh*1000,0)} m = <b>EGP ${f(d.eps)}</b> (last 12 months)`],
+['Ratios','Price-to-earnings (P/E)','P/E = Share price ÷ EPS','It answers “how many years of today’s profit am I paying for?”. It is the quickest test of cheap versus expensive.',d=>`${f(d.px)} ÷ ${f(d.eps)} = <b>${f(d.px/d.eps,1)}×</b>`],
+['Ratios','Price-to-book (P/B)','P/B = Share price ÷ Book value per share','It compares the price with the company’s net assets in its accounts. Below 1× means the market pays less than book value, as with ORWE.',d=>`${f(d.px)} ÷ ${d.ttm.bvps} = <b>${f(d.px/d.ttm.bvps,2)}×</b>`],
+['Ratios','EV / EBITDA','EV/EBITDA = Enterprise value ÷ EBITDA','It compares companies before interest, tax and depreciation. Telecoms have huge depreciation and debt, so this multiple is fairer than P/E between a telecom and a manufacturer.',d=>`${f(d.ev,1)} ÷ ${d.ttm.ebitda} = <b>${f(d.ev/d.ttm.ebitda,1)}×</b>`],
+['Ratios','Return on equity (ROE)','ROE = Net profit ÷ Average shareholders’ equity','It measures how well management turns the owners’ money into profit. We compare it with the cost of equity: ROE above Ke creates value, ROE below Ke destroys it.',d=>`${d.ttm.np} ÷ ${d.ttm.eqAvg} = <b>${(d.ttm.np/d.ttm.eqAvg*100).toFixed(1)}%</b>`],
+['Ratios','Profit margins','Margin = Profit ÷ Revenue','It shows how many piastres of each pound of sales stay as profit. It reveals pricing power and cost control.',d=>`Net: ${d.ttm.np} ÷ ${d.ttm.rev} = <b>${(d.ttm.np/d.ttm.rev*100).toFixed(1)}%</b>; EBITDA: <b>${(d.ttm.ebitda/d.ttm.rev*100).toFixed(1)}%</b>`],
+['Ratios','Net debt / EBITDA','Leverage = (Debt − Cash) ÷ EBITDA','It answers “how many years of operating profit would repay the debt?”. It is our main measure of financial risk.',d=>{const v=(d.ttm.debt-d.ttm.cash)/d.ttm.ebitda;return v<0?`${d.ttm.debt} − ${d.ttm.cash} is negative → <b>net cash</b>, no debt risk`:`(${d.ttm.debt} − ${d.ttm.cash}) ÷ ${d.ttm.ebitda} = <b>${f(v,2)}×</b>`}],
+['Ratios','Dividend yield','Yield = Dividend per share ÷ Share price','It shows the cash return an investor receives each year without selling. That matters for income investors.',d=>`${d.ttm.dps} ÷ ${f(d.px)} = <b>${(d.ttm.dps/d.px*100).toFixed(1)}%</b>`],
+['Ratios','Compound annual growth (CAGR)','CAGR = (Last value ÷ First value)^(1 ÷ years) − 1','It turns a bumpy six-year history into one average yearly growth rate, so the two companies can be compared fairly from 2020 to 2025.',d=>`(${d.rev[5]} ÷ ${d.rev[0]})^(1/5) − 1 = <b>${((Math.pow(d.rev[5]/d.rev[0],.2)-1)*100).toFixed(1)}%</b> per year`],
+['Valuation','Cost of equity (CAPM)','Ke = Risk-free rate + Beta × Market risk premium','Shareholders want at least the government bond yield plus extra pay for risk. Egypt’s bond yield is about 23%, so investors demand a high return. Ke is the discount rate for equity.',(d,k)=>{const p=d.fv,r=fvCalc(k);return `${p.rf}% + ${p.beta} × ${p.erp}% = <b>${(r.ke*100).toFixed(1)}%</b>`}],
+['Valuation','Weighted cost of capital (WACC)','WACC = (Equity share × Ke) + (Debt share × Cost of debt × (1 − tax))','A company is financed by both owners and lenders. WACC is the average cost of all its money, and it is the right rate to discount the company’s total cash flows in the DCF.',(d,k)=>{const r=fvCalc(k),we=d.mc/(d.mc+d.ttm.debt);return `Equity ${(we*100).toFixed(0)}% × ${(r.ke*100).toFixed(1)}% + Debt ${(100-we*100).toFixed(0)}% × ${d.fv.kd}% × (1 − ${d.fv.tax}%) = <b>${(r.wacc*100).toFixed(1)}%</b>`}],
+['Valuation','Discounted cash flow (DCF)','Value today = Sum of each future cash flow ÷ (1 + WACC)^year','A pound received in the future is worth less than a pound today. DCF values the business on the cash it will actually generate, independent of market mood. This is the intrinsic value.',(d,k)=>{const r=fvCalc(k);return `PV of 5 years ${bn(r.pv)} + PV of terminal value ${bn(r.pvt)} − net debt → <b>EGP ${f(r.v[0])}</b> per share`}],
+['Valuation','Terminal value','Terminal value = Last cash flow × (1 + g) ÷ (WACC − g)','A company does not stop after five years. This formula prices every year after the forecast in one step, assuming steady growth g.',(d,k)=>{const r=fvCalc(k);return `Terminal value is <b>${((r.pvt/(r.pv+r.pvt))*100).toFixed(0)}%</b> of the DCF value, which is why the growth input matters so much`}],
+['Valuation','Relative P/E value','Fair price = Fair P/E multiple × Expected EPS','It answers “what would the share be worth if the market paid a normal multiple for next year’s profit?”. It reflects how investors really price stocks on the EGX.',(d,k)=>`${d.fv.pe}× × EPS 2026E ${d.fv.eps26} = <b>EGP ${f(fvCalc(k).v[1])}</b>`],
+['Valuation','EV/EBITDA value','Fair price = (Fair multiple × EBITDA − Net debt − Minorities) ÷ Shares','It is the same idea as relative P/E, but at the whole-company level, so debt differences between ETEL and ORWE do not distort the result.',(d,k)=>`(${d.fv.evm}× × ${d.ttm.ebitda} − net debt − MI) ÷ shares = <b>EGP ${f(fvCalc(k).v[2])}</b>`],
+['Valuation','Justified price-to-book','Fair P/B = (ROE − g) ÷ (Ke − g)','It links the price-to-book a stock deserves to its profitability. It explains why ORWE trades below book: its ROE is lower than the return investors require.',(d,k)=>{const r=fvCalc(k),pb=(r.roe-d.fv.gpb/100)/(r.ke-d.fv.gpb/100);return `(${(r.roe*100).toFixed(1)}% − ${d.fv.gpb}%) ÷ (${(r.ke*100).toFixed(1)}% − ${d.fv.gpb}%) = ${f(pb,2)}× → <b>EGP ${f(r.v[3])}</b>`}],
+['Valuation','Dividend discount model (Gordon)','Fair price = Next dividend ÷ (Ke − dividend growth)','It values a share only on the cash dividends it pays, which is the view of an income investor. Its very low result for ETEL shows that ETEL keeps most of its profit.',(d,k)=>`${d.ttm.dps} × (1 + ${d.fv.gd}%) ÷ (Ke − ${d.fv.gd}%) = <b>EGP ${f(fvCalc(k).v[5])}</b>`],
+['Valuation','Graham number','Fair price = √(22.5 × EPS × Book value per share)','Benjamin Graham’s classic ceiling price for a careful investor. We use it only as a cross-check because Egypt’s high inflation breaks its built-in limits of 15× P/E and 1.5× P/B.',d=>`√(22.5 × ${f(d.eps)} × ${d.ttm.bvps}) = <b>EGP ${f(Math.sqrt(22.5*d.eps*d.ttm.bvps))}</b>`],
+['Valuation','Blended fair value and upside','Fair value = Weighted average of the models; Upside = Fair value ÷ Price − 1','Every model has blind spots. Averaging them with weights reduces the error of any single method, and the upside turns the result into a decision.',(d,k)=>{const r=fvCalc(k);return `Blend <b>EGP ${f(r.blend)}</b> vs price ${f(d.px)} → <b>${pct(r.blend/d.px-1)}</b>`}],
+['Technical','Simple moving average (SMA)','SMA = Average of the last n closing prices','It smooths out daily noise so the trend shows. Price above its average means an uptrend; price below means a downtrend.',()=>`10-day SMA of the closes in the calculator = <b>${f(IND.sma10)}</b> vs last ${f(IND.last)}`],
+['Technical','Exponential moving average (EMA)','Today’s EMA = α × Today’s price + (1 − α) × Yesterday’s EMA, with α = 2 ÷ (n + 1)','It works like the SMA but gives more weight to recent days, so it reacts faster. MACD is built from it.',()=>`For a 12-day EMA, α = 2 ÷ 13 = <b>0.154</b>: today’s price counts 15.4%`],
+['Technical','Relative strength index (RSI)','RSI = 100 − 100 ÷ (1 + Average gain ÷ Average loss), over 14 days','It measures the speed of recent moves. Above 70 the stock may be overbought; below 30 it may be oversold.',()=>`RSI(14) of the calculator closes = <b>${f(IND.rsi,1)}</b> ${IND.rsi>70?'→ overbought':IND.rsi<30?'→ oversold':'→ neutral'}`],
+['Technical','MACD','MACD = 12-day EMA − 26-day EMA; Signal = 9-day EMA of MACD','It spots changes in momentum. MACD crossing above its signal line is a buy signal; crossing below is a sell signal.',()=>`MACD ${f(IND.mL)} vs signal ${f(IND.sL)} → <b>${IND.mL>IND.sL?'bullish':'bearish'}</b>`],
+['Technical','Bollinger bands','Bands = 20-day average ± 2 × standard deviation','They draw a volatility envelope around price. A touch of the upper or lower band shows an extreme move that often cools down.',()=>`<b>${f(IND.s20-2*IND.sd)} – ${f(IND.s20+2*IND.sd)}</b> around the ${IND.p20}-day mean ${f(IND.s20)}`],
+['Technical','Pivot points','Pivot = (High + Low + Close) ÷ 3; Resistance 1 = 2 × Pivot − Low; Support 1 = 2 × Pivot − High','They turn yesterday’s trading range into tomorrow’s likely support and resistance. Many traders watch them, so they often work.',()=>{const v=TA.O.pv;return `ORWE 9 Dec (H 23.50, L 23.01, C 23.10): Pivot <b>${f(v.P)}</b>, R1 <b>${f(v.R1)}</b>, S1 <b>${f(v.S1)}</b>`}],
+['Technical','Fibonacci retracement','Level = High − Ratio × (High − Low), ratios 23.6%, 38.2%, 50%, 61.8%','After a big move, prices often pull back to these levels before the trend continues. We used them to place support and resistance.',(d,k)=>k==='E'?`ETEL drop 156 → 116.83: 50% level = 156 − 0.5 × 39.17 = <b>136.42</b>, which price is testing now`:`ORWE range 29.41 → 21.01: 61.8% level = 29.41 − 0.618 × 8.40 = <b>24.22</b>, which price has broken`],
+['Market depth','Bid–ask spread','Spread % = (Best ask − Best bid) ÷ Mid price','It is the hidden cost of buying and selling at once. A small spread means a liquid stock.',(d,k)=>{const b=ob[k][0],m=(b[1]+b[2])/2;return `(${b[2]} − ${b[1]}) ÷ ${f(m,3)} = <b>${((b[2]-b[1])/m*100).toFixed(2)}%</b> (sample book)`}],
+['Market depth','Order-book imbalance','Imbalance = (Bid volume − Ask volume) ÷ (Bid volume + Ask volume)','It shows whether buyers or sellers are heavier near the current price, which often signals the next short-term move.',(d,k)=>{const b=ob[k],bq=b.reduce((a,r)=>a+r[0],0),aq=b.reduce((a,r)=>a+r[3],0);return `(${f(bq,0)} − ${f(aq,0)}) ÷ ${f(bq+aq,0)} = <b>${pct((bq-aq)/(bq+aq))}</b> (sample book)`}],
+];
+const CATS=['All','Market value','Ratios','Valuation','Technical','Market depth'];
+$('#labF').innerHTML=CATS.map(c=>`<button data-cat="${c}" aria-pressed="${c==='All'}">${c}</button>`).join('');
+$$('[data-cat]').forEach(b=>b.onclick=()=>{press('[data-cat]',b);labCat=b.dataset.cat;labRender()});
+$$('[data-lab]').forEach(b=>b.onclick=()=>{press('[data-lab]',b);labK=b.dataset.lab;labRender()});
+$('#labQ').oninput=()=>labRender();
+window.labRender=function(){if(!window.IND)return;const d=D[labK],q=$('#labQ').value.toLowerCase().trim(),open=new Set($$('.card[aria-pressed=true]').map(c=>c.dataset.id));
+ const list=LAB.map((c,i)=>[c,i]).filter(([c])=>(labCat==='All'||c[0]===labCat)&&(!q||(c[1]+' '+c[2]+' '+c[3]).toLowerCase().includes(q)));
+ $('#labG').innerHTML=list.length?list.map(([c,i])=>{let ex;try{ex=c[4](d,labK)}catch(e){ex='–'}
+  return `<button class="card" data-id="${i}" aria-pressed="${open.has(String(i))}" aria-label="${c[1]}: flip for the explanation"><div class="in">
+  <div class="f"><span class="k">${String(i+1).padStart(2,'0')} · ${c[0]}</span><h4>${c[1]}</h4><div class="fx">${c[2]}</div><div class="ex">Example (${d.tk}): ${ex}</div><span class="hint">Tap for why we used it ↻</span></div>
+  <div class="b"><span class="k">Why we used it</span><h4>${c[1]}</h4><p>${c[3]}</p><div class="ex">${ex}</div><span class="hint">Tap to see the formula ↻</span></div></div></button>`}).join(''):'<p class="mute">No formula matches your search.</p>';
+ $$('.card').forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'))};
+const fvR0=fvRender;
+
+/* ---------- CHAPTER ROUTER ---------- */
+const links=$$('nav.sec a'),ids=links.map(a=>a.getAttribute('href').slice(1)),chaps=ids.map(id=>document.getElementById(id));
+chaps.forEach((c,i)=>{c.classList.add('chap');const w=c.querySelector('.wrap');if(i>0)w.dataset.n=`Chapter ${i} of ${ids.length-1} · ${links[i].textContent}`;
+ const pg=document.createElement('div');pg.className='pager';
+ pg.innerHTML=(i>0?`<button class="pv">← ${links[i-1].textContent}</button>`:'<span></span>')+(i<ids.length-1?`<button class="nx">${i===0?'Start the analysis':'Next: '+links[i+1].textContent} →</button>`:'<span></span>');
+ (i===0?c.querySelector('.wrap>div'):w).appendChild(pg);
+ pg.querySelector('.pv')?.addEventListener('click',()=>location.hash=ids[i-1]);pg.querySelector('.nx')?.addEventListener('click',()=>location.hash=ids[i+1])});
+function route(){let h=location.hash.slice(1);if(!ids.includes(h))h='cover';const i=ids.indexOf(h);
+ chaps.forEach((c,j)=>c.classList.toggle('on',j===i));links.forEach(a=>a.removeAttribute('aria-current'));links[i].setAttribute('aria-current','page');
+ $('#prog').style.width=(i/(ids.length-1)*100)+'%';window.scrollTo(0,0);links[i].scrollIntoView({block:'nearest',inline:'nearest'});
+ requestAnimationFrame(()=>['#c1','#c2','#pxFig','#ixFig','#obFig','#radar','#gauge'].forEach(s=>$(s)._d&&$(s)._d()))}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const i=ids.indexOf(location.hash.slice(1)||'cover');if(e.key==='ArrowRight'&&i<ids.length-1)location.hash=ids[i+1];if(e.key==='ArrowLeft'&&i>0)location.hash=ids[i-1]});
+
+/* ---------- INIT ---------- */
+fin('E');obRender();fvRender();taRender();ind();ix();radar();labRender();route();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{['#c1','#c2','#pxFig','#ixFig','#obFig','#radar','#gauge'].forEach(s=>$(s)._d&&$(s)._d())});
+new MutationObserver(()=>['#c1','#c2','#pxFig','#ixFig','#obFig','#radar','#gauge'].forEach(s=>$(s)._d&&$(s)._d())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
