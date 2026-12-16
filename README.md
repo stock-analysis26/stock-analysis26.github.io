@@ -3,7 +3,7 @@
 DBA project · The Arab Academy for Management, Banking and Financial Sciences
 
 **Submitted to:** Prof. Hatem Raafat
-**Students:** Bassant Adel Sayed (22262022001) · Ashraf Ismail Hussen (22252022021) · Eman Ahmed Abdelazim (2225022023)
+**Students:** Bassant Adel Sayed (22262022001) · Ashraf Ismail Hussen (22252022021) · Eman Ahmed Abdelazim (2225022023) · Ahmed Taha Ibrahim (22262022010)
 
 An interactive, single-page report comparing **Telecom Egypt (ETEL)** and **Oriental Weavers (ORWE)** on the Egyptian Exchange:
 financials 2020–2026, latest reports and news, market value and depth, fundamental and technical analysis,
