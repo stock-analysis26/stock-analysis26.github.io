@@ -773,13 +773,14 @@ function patterns(B){const out=[];const full=i=>B[i]&&B[i].o!=null;
    if(pp.c<pp.o&&p.c<p.o&&b.c<b.o&&p.c<pp.c&&b.c<p.c&&strong(pp)&&strong(p)&&strong(b)&&p.o<pp.o&&b.o<p.o)add('Three black crows','r','Three falling red candles in a row: steady selling pressure.')}}
  return out}
 function swings(B,from){const S=[],R=[];for(let i=Math.max(from,2);i<B.length-2;i++){const h=B[i].h??B[i].c,l=B[i].l??B[i].c;const hs=[-2,-1,1,2].every(k=>(B[i+k].h??B[i+k].c)<=h),ls=[-2,-1,1,2].every(k=>(B[i+k].l??B[i+k].c)>=l);if(hs)R.push(h);if(ls)S.push(l)}return{S,R}}
+const spread=a=>{const o=[];a.forEach(v=>{v=+v.toFixed(2);if(o.every(x=>Math.abs(x-v)/v>0.012))o.push(v)});return o};
 function cdCompute(k){const B=DATA.ohlc[k].map(r=>({d:r[0],o:r[1],h:r[2],l:r[3],c:r[4],v:r[5]}));const c=B.map(b=>b.c);
  const s20=smaA(c,20),s50=smaA(c,50),bb=bbA(c,20),rsi=rsiA(c),e12=emaA(c,12),e26=emaA(c,26),macd=e12.map((v,i)=>v-e26[i]),sig=emaA(macd,9),hist=macd.map((v,i)=>v-sig[i]);
  const tr=B.map((b,i)=>i&&b.h!=null?Math.max(b.h-b.l,Math.abs(b.h-B[i-1].c),Math.abs(b.l-B[i-1].c)):null).filter(v=>v!=null),atr=tr.slice(-14).reduce((a,b)=>a+b,0)/Math.min(14,tr.length);
  const pats=patterns(B),sw=swings(B,Math.max(0,B.length-70)),last=c[c.length-1];
  const res=sw.R.filter(v=>v>last*1.003).sort((a,b)=>a-b),sup=sw.S.filter(v=>v<last*0.997).sort((a,b)=>b-a);
  const vols=B.map(b=>b.v).filter(v=>v),v20=vols.slice(-21,-1).reduce((a,b)=>a+b,0)/Math.max(1,Math.min(20,vols.length-1));
- return{B,c,s20,s50,bb,rsi,macd,sig,hist,atr,pats,res:[...new Set(res.map(v=>+v.toFixed(2)))].slice(0,3),sup:[...new Set(sup.map(v=>+v.toFixed(2)))].slice(0,3),last,v20,vLast:B[B.length-1].v}}
+ return{B,c,s20,s50,bb,rsi,macd,sig,hist,atr,pats,res:spread(res).slice(0,3),sup:spread(sup).slice(0,3),last,v20,vLast:B[B.length-1].v}}
 function cdDraw(){const k=cdK,R=cdCompute(k),n=R.B.length,st=Math.max(0,n-cdR),sl=a=>a.slice(st),Bv=sl(R.B),d=D[k];
  const show={s20:$('#oS20').checked,s50:$('#oS50').checked,bb:$('#oBB').checked,sr:$('#oSR').checked,pt:$('#oPT').checked};
  const el=$('#cdl'),G=css('--good'),Rd=css('--bad');
